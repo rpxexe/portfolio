@@ -17,7 +17,7 @@ import { SkillsShowcase } from "@/components/SkillsShowcase";
 import { AskWork } from "@/components/AskWork";
 import { PROFILE } from "@/data/profile";
 import { isLite } from "@/lib/motion";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, type ProjectCaseStudy } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,9 +57,17 @@ const FAQ_ITEMS = [
 ];
 
 /** `pulse` is a server-rendered slot (GitHub activity), passed in because this is a client component. */
-export function HomeSections({ pulse }: { pulse?: React.ReactNode }) {
+export function HomeSections({
+  pulse,
+  projects = PROJECTS,
+}: {
+  pulse?: React.ReactNode;
+  projects?: ProjectCaseStudy[];
+}) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
+  const featured = projects.filter((p) => p.featured);
+  const ideProjects = featured.length > 0 ? featured : projects;
 
   const kineticTopRef = useRef<HTMLDivElement>(null);
   const kineticBotRef = useRef<HTMLDivElement>(null);
@@ -263,13 +271,13 @@ export function HomeSections({ pulse }: { pulse?: React.ReactNode }) {
                   <p className="lead text-ink-2">Open any build in the editor: its stack, focus, and what it ships.</p>
                   <Magnetic strength={3}>
                     <Link href="/work" className="bracket-btn shrink-0">
-                      All {PROJECTS.length} works
+                      All {projects.length} works
                     </Link>
                   </Magnetic>
                 </div>
               </div>
 
-              <ProjectIDE />
+              <ProjectIDE projects={ideProjects} />
             </div>
           </div>
 
@@ -335,7 +343,7 @@ export function HomeSections({ pulse }: { pulse?: React.ReactNode }) {
                 <p data-reveal className="lead text-ink-2">Numbers and history you can verify, no adjectives required.</p>
               </div>
 
-              <ProofSection />
+              <ProofSection projectCount={projects.length} projects={projects} />
               {pulse}
             </div>
           </div>

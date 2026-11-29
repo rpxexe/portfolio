@@ -16,7 +16,7 @@ const camel = (slug: string) => slug.replace(/-([a-z])/g, (_, c: string) => c.to
 
 /** A project rendered as a syntax-highlighted TS object literal, one token array per line. */
 function codeLines(p: ProjectCaseStudy): Tok[][] {
-  const str = (v: string): Tok => ["tk-str", `"${v}"`];
+  const str = (v: string): Tok => ["tk-str", `"${v.replace(/"/g, '\\"')}"`];
   const key = (k: string): Tok[] => [["tk-ind", "  "], ["tk-key", k], ["tk-pun", ": "]];
   const stack = p.stack.slice(0, 3);
   const lines: Tok[][] = [
@@ -42,8 +42,8 @@ function codeLines(p: ProjectCaseStudy): Tok[][] {
  * file with typed-out source and a live preview pane on the right, status bar below.
  * Auto-advances through files while visible until the visitor takes over.
  */
-export function ProjectIDE() {
-  const projects = FEATURED_PROJECTS;
+export function ProjectIDE({ projects: propProjects }: { projects?: ProjectCaseStudy[] }) {
+  const projects = propProjects && propProjects.length > 0 ? propProjects : FEATURED_PROJECTS;
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export function ProjectIDE() {
   const firstRunRef = useRef(true);
   const visibleRef = useRef(false);
 
-  const p = projects[active];
+  const p = projects[active] ?? projects[0];
   const lines = codeLines(p);
 
   const select = (i: number) => {
@@ -183,7 +183,7 @@ export function ProjectIDE() {
                   >
                     <FileCode2 size={14} strokeWidth={1.75} aria-hidden="true" />
                     <span className="ide__file-name">{proj.slug}.case.ts</span>
-                    <span className="ide__file-rank measured">0{proj.rank}</span>
+                    <span className="ide__file-rank measured">{String(proj.rank).padStart(2, "0")}</span>
                     {isActive && auto && <span ref={timerRef} className="ide__file-timer" aria-hidden="true" />}
                   </button>
                 </li>
