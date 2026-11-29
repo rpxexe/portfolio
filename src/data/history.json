@@ -328,5 +328,55 @@
         "del": 1
       }
     ]
+  },
+  {
+    "hash": "c8f589881f97e2b63c37c5accb379a2348b35819",
+    "date": "2026-11-29T13:03:06+05:30",
+    "subject": "Sync portfolio works with PortfolioSync API",
+    "additions": 372,
+    "deletions": 49,
+    "filesChanged": 10,
+    "files": [
+      {
+        "path": "src/lib/portfoliosync.ts",
+        "add": 282,
+        "del": 0
+      },
+      {
+        "path": "src/app/work/[slug]/page.tsx",
+        "add": 13,
+        "del": 8
+      },
+      {
+        "path": "src/components/ProofSection.tsx",
+        "add": 13,
+        "del": 6
+      },
+      {
+        "path": "src/components/HomeSections.tsx",
+        "add": 13,
+        "del": 5
+      },
+      {
+        "path": "src/app/api/ask/route.ts",
+        "add": 12,
+        "del": 4
+      },
+      {
+        "path": "src/components/Hero.tsx",
+        "add": 8,
+        "del": 8
+      },
+      {
+        "path": "src/app/work/page.tsx",
+        "add": 12,
+        "del": 2
+      },
+      {
+        "path": "src/app/page.tsx",
+        "add": 8,
+        "del": 5
+      }
+    ]
   }
 ]

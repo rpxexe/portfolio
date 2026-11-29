@@ -231,8 +231,9 @@ export function WorkCatalog({ projects = PROJECTS }: { projects?: ProjectCaseStu
                       Source <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
                     </a>
                     {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="pcard__link">
-                        Live <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--compact">
+                        <span>Live</span>
+                        <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </a>
                     )}
                   </span>

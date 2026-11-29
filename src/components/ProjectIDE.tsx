@@ -244,16 +244,16 @@ export function ProjectIDE({ projects: propProjects }: { projects?: ProjectCaseS
                   <span>Open case study</span>
                   <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
+                {p.liveUrl && (
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--compact">
+                    <span>Live</span>
+                    <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                )}
                 <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="pcard__link">
                   Source
                   <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
-                {p.liveUrl && (
-                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="pcard__link">
-                    Live
-                    <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </a>
-                )}
               </div>
             </div>
 
