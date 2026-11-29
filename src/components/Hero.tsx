@@ -16,17 +16,17 @@ gsap.registerPlugin(ScrollTrigger);
 // Order matches the SystemGraph nodes: BrainFlow, Arcix, Arcwire, AssetsVista
 const HERO_LOOP_PHRASES = ["AI pipelines", "remote desktops", "encrypted messengers", "SaaS platforms"];
 
-const PROOF = [
-  { value: PROJECTS.length, decimals: 0, prefix: "", suffix: "", label: "systems shipped" },
-  { value: 1.5, decimals: 1, prefix: "", suffix: "y", label: "in production" },
-  { value: 8.7, decimals: 2, prefix: "", suffix: "", label: "CGPI / 10" },
-  { value: 1, decimals: 0, prefix: "#", suffix: "", label: "college coding" },
-];
 const PHRASE_HOLD = 2.4;
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
-export function Hero() {
+export function Hero({ projectCount = PROJECTS.length }: { projectCount?: number }) {
+  const proofItems = [
+    { value: projectCount, decimals: 0, prefix: "", suffix: "", label: "systems shipped" },
+    { value: 1.5, decimals: 1, prefix: "", suffix: "y", label: "in production" },
+    { value: 8.7, decimals: 2, prefix: "", suffix: "", label: "CGPI / 10" },
+    { value: 1, decimals: 0, prefix: "#", suffix: "", label: "college coding" },
+  ];
   const rootRef = useRef<HTMLElement>(null);
   const copyColRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -300,7 +300,7 @@ export function Hero() {
           </div>
 
           <dl className="hero-proof" data-hero-item>
-            {PROOF.map((item) => (
+            {proofItems.map((item) => (
               <div key={item.label} className="hero-proof__item">
                 <dt className="hero-proof__label">{item.label}</dt>
                 <dd

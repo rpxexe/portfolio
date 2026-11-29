@@ -3,6 +3,9 @@ import { WorkCatalog } from "@/components/WorkCatalog";
 import { FitLens } from "@/components/FitLens";
 import { PROFILE } from "@/data/profile";
 import { SectionHeading } from "@/components/SectionHeading";
+import { getSyncedWorkProjects } from "@/lib/portfoliosync";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: `Work: ${PROFILE.name}`,
@@ -10,7 +13,9 @@ export const metadata: Metadata = {
     "Projects by Rishabh Vishwakarma ranked by architectural complexity, from Electron/Win32 systems to AI workflow orchestration.",
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { projects, source, syncedCount } = await getSyncedWorkProjects();
+
   return (
     <section className="band-section--tight" aria-labelledby="work-page-heading">
       <div className="container flex flex-col gap-10">
@@ -19,11 +24,16 @@ export default function WorkPage() {
           <p data-reveal className="lead text-ink-2">
             Ranked from native Windows protocols to multi-LLM orchestration and SaaS platforms.
           </p>
+          {source === "portfoliosync" && (
+            <p className="measured text-xs text-accent">
+              github sync active · {syncedCount} repo{syncedCount === 1 ? "" : "s"} refreshed via PortfolioSync
+            </p>
+          )}
         </div>
 
         <FitLens />
 
-        <WorkCatalog />
+        <WorkCatalog projects={projects} />
       </div>
     </section>
   );

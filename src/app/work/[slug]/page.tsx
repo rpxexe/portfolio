@@ -8,6 +8,9 @@ import { Magnetic } from "@/components/Magnetic";
 import { WobbleCard } from "@/components/WobbleCard";
 import { PROJECTS } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
+import { getSyncedWorkProjects } from "@/lib/portfoliosync";
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -19,7 +22,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const { projects } = await getSyncedWorkProjects();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: `Project not found: ${PROFILE.name}` };
   return {
     title: `${project.name} Case Study: ${PROFILE.name}`,
@@ -33,12 +37,13 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const idx = PROJECTS.findIndex((p) => p.slug === slug);
+  const { projects } = await getSyncedWorkProjects();
+  const idx = projects.findIndex((p) => p.slug === slug);
   if (idx === -1) notFound();
 
-  const project = PROJECTS[idx];
-  const prev = idx > 0 ? PROJECTS[idx - 1] : null;
-  const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
+  const project = projects[idx];
+  const prev = idx > 0 ? projects[idx - 1] : null;
+  const next = idx < projects.length - 1 ? projects[idx + 1] : null;
 
   return (
     <CaseStudyMotion>
@@ -51,7 +56,7 @@ export default async function CaseStudyPage({
             </Link>
 
             <div data-case-hero className="flex flex-wrap items-center gap-3">
-              <span className="measured text-cool">rank 0{project.rank}</span>
+              <span className="measured text-cool">rank {String(project.rank).padStart(2, "0")}</span>
               <span className="chip chip--instrument">{project.category}</span>
               <span className="measured text-muted">{project.runtime}</span>
             </div>
@@ -189,14 +194,14 @@ export default async function CaseStudyPage({
           >
             {prev ? (
               <Link href={`/work/${prev.slug}`} className="text-link">
-                Previous: 0{prev.rank} {prev.name}
+                Previous: {String(prev.rank).padStart(2, "0")} {prev.name}
               </Link>
             ) : (
               <span className="text-muted">Highest complexity tier</span>
             )}
             {next ? (
               <Link href={`/work/${next.slug}`} className="text-link font-medium">
-                Next: 0{next.rank} {next.name}
+                Next: {String(next.rank).padStart(2, "0")} {next.name}
               </Link>
             ) : (
               <Link href="/work" className="text-link font-medium">

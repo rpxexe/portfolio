@@ -308,5 +308,25 @@
         "del": 0
       }
     ]
+  },
+  {
+    "hash": "127feb2963339cccfbbc7ba43f616e2b9f1384f5",
+    "date": "2026-11-24T21:16:16+05:30",
+    "subject": "Switch \"Ask my work\" from Gemini to OpenRouter",
+    "additions": 27,
+    "deletions": 15,
+    "filesChanged": 2,
+    "files": [
+      {
+        "path": "src/app/api/ask/route.ts",
+        "add": 26,
+        "del": 14
+      },
+      {
+        "path": "src/components/AskWork.tsx",
+        "add": 1,
+        "del": 1
+      }
+    ]
   }
 ]

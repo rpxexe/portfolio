@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, type ProjectCaseStudy } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,8 +55,15 @@ const COMMITS = [
   },
 ];
 
-export function ProofSection() {
+export function ProofSection({
+  projects = PROJECTS,
+  projectCount,
+}: {
+  projects?: ProjectCaseStudy[];
+  projectCount?: number;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const totalProjects = projectCount ?? projects.length;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -114,8 +121,8 @@ export function ProofSection() {
     return () => mm.revert();
   }, []);
 
-  // 8 repos laid out as a 4×2 constellation
-  const repoNodes = PROJECTS.map((p, i) => ({ slug: p.slug, x: 14 + (i % 4) * 30, y: i < 4 ? 16 : 44 }));
+  // Up to 8 repos laid out as a 4×2 constellation
+  const repoNodes = projects.slice(0, 8).map((p, i) => ({ slug: p.slug, x: 14 + (i % 4) * 30, y: i < 4 ? 16 : 44 }));
 
   return (
     <div ref={rootRef} className="proof" data-src="src/components/ProofSection.tsx" data-anim-zone>
@@ -189,8 +196,8 @@ export function ProofSection() {
             ))}
           </svg>
           <figcaption className="gauge__caption">
-            <span className="gauge__value" data-proof-count={PROJECTS.length} data-decimals={0}>
-              {PROJECTS.length}
+            <span className="gauge__value" data-proof-count={totalProjects} data-decimals={0}>
+              {totalProjects}
             </span>
             <span className="gauge__label">systems shipped to GitHub</span>
           </figcaption>

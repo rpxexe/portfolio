@@ -8,7 +8,7 @@ import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { ArchDiagram } from "@/components/ArchDiagram";
-import { PROJECTS, type ProjectTier } from "@/data/projects";
+import { PROJECTS, type ProjectCaseStudy, type ProjectTier } from "@/data/projects";
 
 gsap.registerPlugin(Flip, ScrollTrigger);
 
@@ -20,8 +20,6 @@ const FILTERS: { id: "all" | ProjectTier; label: string }[] = [
   { id: "web", label: "Mobile & Web" },
 ];
 
-const countFor = (id: "all" | ProjectTier) => (id === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.tier === id).length);
-
 /** Cursor-tracking glow: writes pointer coords into CSS vars the border/sheen read. */
 function trackPointer(e: PointerEvent<HTMLElement>) {
   const el = e.currentTarget;
@@ -30,14 +28,16 @@ function trackPointer(e: PointerEvent<HTMLElement>) {
   el.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
-export function WorkCatalog() {
+export function WorkCatalog({ projects = PROJECTS }: { projects?: ProjectCaseStudy[] }) {
   const [tier, setTier] = useState<"all" | ProjectTier>("all");
   const containerRef = useRef<HTMLDivElement>(null);
   const filterBarRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
 
-  const visibleProjects = tier === "all" ? PROJECTS : PROJECTS.filter((p) => p.tier === tier);
+  const countFor = (id: "all" | ProjectTier) =>
+    id === "all" ? projects.length : projects.filter((p) => p.tier === id).length;
+  const visibleProjects = tier === "all" ? projects : projects.filter((p) => p.tier === tier);
 
   function handleFilterSelect(nextTier: "all" | ProjectTier) {
     if (nextTier === tier) return;
@@ -159,7 +159,7 @@ export function WorkCatalog() {
           })}
         </div>
         <p className="catalog__showing measured" aria-live="polite">
-          showing <span className="text-accent">{String(visibleProjects.length).padStart(2, "0")}</span> / {String(PROJECTS.length).padStart(2, "0")}
+          showing <span className="text-accent">{String(visibleProjects.length).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
         </p>
       </div>
 

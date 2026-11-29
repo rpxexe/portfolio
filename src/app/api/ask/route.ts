@@ -65,8 +65,9 @@ export async function POST(req: Request) {
           { role: "user", content: `Sources:\n${context}\n\nQuestion: ${question}` },
         ],
         temperature: 0.2,
-        max_tokens: 400,
-        // Reasoning models would otherwise spend the token budget thinking; ignored by models without it
+        // Reasoning tokens count against max_tokens: at 400, Nemotron spent all of them thinking and returned
+        // no content (finish_reason "length"). The prompt keeps the visible answer short; this is headroom.
+        max_tokens: 2000,
         reasoning: { effort: "low", exclude: true },
       }),
       signal: AbortSignal.timeout(25_000),
@@ -75,9 +76,16 @@ export async function POST(req: Request) {
       console.error("openrouter", res.status, (await res.text()).slice(0, 300));
       return Response.json({ error: "The model did not answer. Showing the matching sources instead.", sources }, { status: 502 });
     }
-    const data = (await res.json()) as { model?: string; choices?: { message?: { content?: string | null } }[] };
+    const data = (await res.json()) as {
+      model?: string;
+      usage?: unknown;
+      choices?: { finish_reason?: string; message?: { content?: string | null } }[];
+    };
     const answer = data.choices?.[0]?.message?.content?.trim();
-    if (!answer) return Response.json({ error: "Empty answer. Showing the matching sources instead.", sources }, { status: 502 });
+    if (!answer) {
+      console.error("openrouter empty", JSON.stringify({ model: data.model, finish: data.choices?.[0]?.finish_reason, usage: data.usage }));
+      return Response.json({ error: "Empty answer. Showing the matching sources instead.", sources }, { status: 502 });
+    }
     return Response.json({ answer, sources, model: data.model ?? MODEL });
   } catch (err) {
     console.error("openrouter", err instanceof Error ? `${err.name}: ${err.message}` : err);
