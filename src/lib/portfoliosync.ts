@@ -9,7 +9,10 @@ export interface PortfolioSyncProject {
   detectedStack?: string[] | null;
   repoUrl?: string | null;
   liveUrl?: string | null;
+  homepageUrl?: string | null;
+  homepage_url?: string | null;
   homepage?: string | null;
+  demoUrl?: string | null;
   category?: string | null;
   tier?: string | null;
   year?: string | number | null;
@@ -50,14 +53,33 @@ function slugify(value: string): string {
 }
 
 function safeExternalUrl(url?: string | null): string | undefined {
-  if (!url) return undefined;
+  const trimmed = url?.trim();
+  if (!trimmed) return undefined;
+  const candidate =
+    !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && /^[^\s/]+\.[^\s]+/.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed;
   try {
-    const parsed = new URL(url.trim());
+    const parsed = new URL(candidate);
     if (parsed.protocol === "http:" || parsed.protocol === "https:") {
       return parsed.toString();
     }
   } catch {
     return undefined;
+  }
+  return undefined;
+}
+
+function resolveLiveUrl(remote: PortfolioSyncProject): string | undefined {
+  for (const candidate of [
+    remote.liveUrl,
+    remote.homepageUrl,
+    remote.homepage_url,
+    remote.homepage,
+    remote.demoUrl,
+  ]) {
+    const valid = safeExternalUrl(candidate);
+    if (valid) return valid;
   }
   return undefined;
 }
@@ -146,7 +168,7 @@ function mergeWithCurated(
   const detectedStack = Array.isArray(remote.detectedStack) ? remote.detectedStack : [];
   const summary = remote.aiSummary?.trim() || remote.description?.trim() || curated.summary;
   const repoUrl = safeExternalUrl(remote.repoUrl) ?? curated.repoUrl;
-  const liveUrl = safeExternalUrl(remote.liveUrl ?? remote.homepage) ?? curated.liveUrl;
+  const liveUrl = resolveLiveUrl(remote) ?? curated.liveUrl;
 
   return {
     ...curated,
@@ -184,7 +206,7 @@ function mapRemoteToProject(
     (summary.length > 110 ? `${summary.slice(0, 107).trimEnd()}...` : summary);
   const tier = inferTier(remote.tier, stack, `${name} ${summary}`);
   const category = remote.category?.trim() || TIER_CATEGORY[tier];
-  const liveUrl = safeExternalUrl(remote.liveUrl ?? remote.homepage);
+  const liveUrl = resolveLiveUrl(remote);
   const repoUrl = safeExternalUrl(remote.repoUrl) ?? "https://github.com";
   const parsedYear =
     remote.year != null
