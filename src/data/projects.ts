@@ -43,12 +43,20 @@ export const PROJECTS: ProjectCaseStudy[] = [
     featured: true,
     repoUrl: "https://github.com/rpxexe/Arcix",
     liveUrl: "https://aerodesk-tau.vercel.app",
-    screenshotPath: "/projects/arcix-home-desktop.png",
+    screenshotPath: "/projects/Arcix — Next-Gen Remote Desktop.png",
     screenshotAlt: "Arcix remote desktop control center interface",
     year: "2026",
     runtime: "Electron 34 + WebRTC + C# Win32",
-    stack: ["Electron 34", "React 19", "TypeScript", "WebRTC (DTLS-SRTP)", "WebSocket", "C# Win32 SendInput"],
-    complexityFocus: "Multi-process IPC, P2P media signaling, and OS-level input injection",
+    stack: [
+      "Electron 34",
+      "React 19",
+      "TypeScript",
+      "WebRTC (DTLS-SRTP)",
+      "WebSocket",
+      "C# Win32 SendInput",
+    ],
+    complexityFocus:
+      "Multi-process IPC, P2P media signaling, and OS-level input injection",
     summary:
       "Production-oriented Windows remote desktop platform inspired by AnyDesk, pairing Electron 34 and WebRTC media channels with a zero-dependency C# Win32 SendInput binary.",
     problem:
@@ -63,17 +71,60 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Verified end-to-end with a 26-assertion automated integration suite.",
     ],
     modules: [
-      { path: "server/signaling-server.js", responsibility: "WebSocket room broker, 9-digit session pairing, and rate limiter" },
-      { path: "native-input/InputInjector.cs", responsibility: "Compiled Win32 SendInput binary for cursor and keystroke synthesis" },
-      { path: "electron/main.ts", responsibility: "Window lifecycle, native IPC orchestration, and emergency shortcut hook" },
-      { path: "src/services/webrtc-manager.ts", responsibility: "RTCPeerConnection media negotiation and SCTP data channels" },
-      { path: "logs/audit.jsonl", responsibility: "Append-only privacy-safe session audit ledger" },
+      {
+        path: "server/signaling-server.js",
+        responsibility:
+          "WebSocket room broker, 9-digit session pairing, and rate limiter",
+      },
+      {
+        path: "native-input/InputInjector.cs",
+        responsibility:
+          "Compiled Win32 SendInput binary for cursor and keystroke synthesis",
+      },
+      {
+        path: "electron/main.ts",
+        responsibility:
+          "Window lifecycle, native IPC orchestration, and emergency shortcut hook",
+      },
+      {
+        path: "src/services/webrtc-manager.ts",
+        responsibility:
+          "RTCPeerConnection media negotiation and SCTP data channels",
+      },
+      {
+        path: "logs/audit.jsonl",
+        responsibility: "Append-only privacy-safe session audit ledger",
+      },
     ],
     architectureFlow: [
-      { id: "peer", label: "Controller UI", role: "Operator", detail: "Captures pointer/keyboard events and permissions", layer: "person" },
-      { id: "sig", label: "WS Signaling :7070", role: "Broker", detail: "Pairs 9-digit IDs and ICE candidates", layer: "instrument" },
-      { id: "rtc", label: "WebRTC DTLS/SRTP", role: "Transport", detail: "VP8/VP9 video stream + SCTP control channel", layer: "instrument" },
-      { id: "win32", label: "C# InputInjector", role: "Native OS", detail: "Dispatches Win32 SendInput on host", layer: "instrument" },
+      {
+        id: "peer",
+        label: "Controller UI",
+        role: "Operator",
+        detail: "Captures pointer/keyboard events and permissions",
+        layer: "person",
+      },
+      {
+        id: "sig",
+        label: "WS Signaling :7070",
+        role: "Broker",
+        detail: "Pairs 9-digit IDs and ICE candidates",
+        layer: "instrument",
+      },
+      {
+        id: "rtc",
+        label: "WebRTC DTLS/SRTP",
+        role: "Transport",
+        detail: "VP8/VP9 video stream + SCTP control channel",
+        layer: "instrument",
+      },
+      {
+        id: "win32",
+        label: "C# InputInjector",
+        role: "Native OS",
+        detail: "Dispatches Win32 SendInput on host",
+        layer: "instrument",
+      },
     ],
   },
   {
@@ -82,13 +133,24 @@ export const PROJECTS: ProjectCaseStudy[] = [
     name: "Arcwire",
     tagline: "Zero-cloud encrypted Windows LAN messenger on SQLite WAL",
     category: "Systems & Desktop",
+    screenshotPath: "/projects/Arcwire.png",
+    screenshotAlt: "Arcwire Local Chatting App",
     tier: "systems",
     featured: true,
     repoUrl: "https://github.com/rpxexe/Arcwire",
     year: "2026",
     runtime: "Electron 34 + TLS 1.3 + SQLite WAL",
-    stack: ["Electron 34", "React 18", "TypeScript", "SQLite WAL", "Drizzle ORM", "TLS 1.3 / Ed25519", "Windows DPAPI"],
-    complexityFocus: "Offline peer discovery, local cryptography, and 20-table embedded persistence",
+    stack: [
+      "Electron 34",
+      "React 18",
+      "TypeScript",
+      "SQLite WAL",
+      "Drizzle ORM",
+      "TLS 1.3 / Ed25519",
+      "Windows DPAPI",
+    ],
+    complexityFocus:
+      "Offline peer discovery, local cryptography, and 20-table embedded persistence",
     summary:
       "Offline Windows LAN communication platform operating purely across local Wi-Fi and Ethernet subnets with hardware-protected device identities and zero cloud dependencies.",
     problem:
@@ -103,16 +165,55 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Pluggable TransportAdapter abstraction decoupling LAN transport from UI stores and Vitest suites.",
     ],
     modules: [
-      { path: "electron/services/", responsibility: "SystemInfoService, TrayManager, WindowManager, and single-instance lock" },
-      { path: "electron/ipc/", responsibility: "Strongly typed IPC handlers with Zod wire envelope validation" },
-      { path: "%APPDATA%/security/identity.dat", responsibility: "DPAPI-encrypted Ed25519 and X25519 device keypairs" },
-      { path: "SQLite 3 (WAL)", responsibility: "20 normalized Drizzle ORM schemas with foreign-key integrity" },
+      {
+        path: "electron/services/",
+        responsibility:
+          "SystemInfoService, TrayManager, WindowManager, and single-instance lock",
+      },
+      {
+        path: "electron/ipc/",
+        responsibility:
+          "Strongly typed IPC handlers with Zod wire envelope validation",
+      },
+      {
+        path: "%APPDATA%/security/identity.dat",
+        responsibility: "DPAPI-encrypted Ed25519 and X25519 device keypairs",
+      },
+      {
+        path: "SQLite 3 (WAL)",
+        responsibility:
+          "20 normalized Drizzle ORM schemas with foreign-key integrity",
+      },
     ],
     architectureFlow: [
-      { id: "ui", label: "Sandboxed React UI", role: "Desktop Client", detail: "Context-isolated renderer with Zustand stores", layer: "person" },
-      { id: "ipc", label: "Typed IPC Bridge", role: "Boundary", detail: "Zod wire envelope validation over preload", layer: "instrument" },
-      { id: "crypto", label: "DPAPI + Ed25519", role: "Identity", detail: "Hardware-sealed device keys and AES-256-GCM", layer: "instrument" },
-      { id: "lan", label: "UDP :45820 / TLS :45821", role: "LAN Mesh", detail: "Zero-cloud subnet discovery and SQLite WAL log", layer: "instrument" },
+      {
+        id: "ui",
+        label: "Sandboxed React UI",
+        role: "Desktop Client",
+        detail: "Context-isolated renderer with Zustand stores",
+        layer: "person",
+      },
+      {
+        id: "ipc",
+        label: "Typed IPC Bridge",
+        role: "Boundary",
+        detail: "Zod wire envelope validation over preload",
+        layer: "instrument",
+      },
+      {
+        id: "crypto",
+        label: "DPAPI + Ed25519",
+        role: "Identity",
+        detail: "Hardware-sealed device keys and AES-256-GCM",
+        layer: "instrument",
+      },
+      {
+        id: "lan",
+        label: "UDP :45820 / TLS :45821",
+        role: "LAN Mesh",
+        detail: "Zero-cloud subnet discovery and SQLite WAL log",
+        layer: "instrument",
+      },
     ],
   },
   {
@@ -121,14 +222,27 @@ export const PROJECTS: ProjectCaseStudy[] = [
     name: "BrainFlow",
     tagline: "Visual DAG AI workflow automation engine with async execution",
     category: "AI & Automation",
+    screenshotPath: "/projects/brainflow.png",
+    screenshotAlt: "A Workflow app",
     tier: "ai",
     featured: true,
     repoUrl: "https://github.com/rpxexe/brainflow",
     liveUrl: "https://brainflow-zeta.vercel.app",
     year: "2026",
     runtime: "Next.js 16 + Inngest + Multi-LLM",
-    stack: ["Next.js 16", "TypeScript", "tRPC", "Prisma", "PostgreSQL", "Inngest", "ReactFlow", "Vercel AI SDK", "Better Auth"],
-    complexityFocus: "Topological graph execution, async job orchestration, and multi-LLM routing",
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "tRPC",
+      "Prisma",
+      "PostgreSQL",
+      "Inngest",
+      "ReactFlow",
+      "Vercel AI SDK",
+      "Better Auth",
+    ],
+    complexityFocus:
+      "Topological graph execution, async job orchestration, and multi-LLM routing",
     summary:
       "Node-based workflow automation platform inspired by n8n.io, enabling teams to compose, topologically order, and asynchronously execute AI pipelines across OpenAI, Gemini, and Anthropic.",
     problem:
@@ -143,23 +257,64 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Session security via Better Auth, Polar billing hooks, encrypted secret storage, and Sentry observability.",
     ],
     modules: [
-      { path: "ReactFlow Canvas", responsibility: "Visual node graph authoring, edge wiring, and node configuration" },
-      { path: "Topological Executor", responsibility: "Validates acyclic dependencies via toposort before dispatch" },
-      { path: "Inngest Engine", responsibility: "Durable background execution and realtime step telemetry" },
-      { path: "tRPC + Prisma", responsibility: "Type-safe persistence for workflows, runs, and encrypted credentials" },
+      {
+        path: "ReactFlow Canvas",
+        responsibility:
+          "Visual node graph authoring, edge wiring, and node configuration",
+      },
+      {
+        path: "Topological Executor",
+        responsibility:
+          "Validates acyclic dependencies via toposort before dispatch",
+      },
+      {
+        path: "Inngest Engine",
+        responsibility:
+          "Durable background execution and realtime step telemetry",
+      },
+      {
+        path: "tRPC + Prisma",
+        responsibility:
+          "Type-safe persistence for workflows, runs, and encrypted credentials",
+      },
     ],
     architectureFlow: [
-      { id: "canvas", label: "ReactFlow Editor", role: "Authoring", detail: "User wires trigger and LLM transformation nodes", layer: "person" },
-      { id: "topo", label: "Toposort Planner", role: "Graph Check", detail: "Computes valid DAG execution order", layer: "instrument" },
-      { id: "inngest", label: "Inngest Realtime", role: "Orchestrator", detail: "Runs durable background steps with retries", layer: "instrument" },
-      { id: "llm", label: "Multi-LLM AI SDK", role: "Providers", detail: "Routes tasks to OpenAI, Gemini, and Anthropic", layer: "instrument" },
+      {
+        id: "canvas",
+        label: "ReactFlow Editor",
+        role: "Authoring",
+        detail: "User wires trigger and LLM transformation nodes",
+        layer: "person",
+      },
+      {
+        id: "topo",
+        label: "Toposort Planner",
+        role: "Graph Check",
+        detail: "Computes valid DAG execution order",
+        layer: "instrument",
+      },
+      {
+        id: "inngest",
+        label: "Inngest Realtime",
+        role: "Orchestrator",
+        detail: "Runs durable background steps with retries",
+        layer: "instrument",
+      },
+      {
+        id: "llm",
+        label: "Multi-LLM AI SDK",
+        role: "Providers",
+        detail: "Routes tasks to OpenAI, Gemini, and Anthropic",
+        layer: "instrument",
+      },
     ],
   },
   {
     slug: "assetsvista",
     rank: 4,
     name: "AssetsVista",
-    tagline: "IT Asset Management with dry-run Excel imports and atomic offboarding",
+    tagline:
+      "IT Asset Management with dry-run Excel imports and atomic offboarding",
     category: "Full-Stack SaaS",
     tier: "fullstack",
     featured: true,
@@ -169,8 +324,19 @@ export const PROJECTS: ProjectCaseStudy[] = [
     screenshotAlt: "AssetsVista IT Asset Management interface",
     year: "2026",
     runtime: "Next.js 16 + MongoDB + Turbopack",
-    stack: ["Next.js 16", "React 19", "TypeScript", "MongoDB", "Mongoose", "TanStack Query", "TanStack Table", "XLSX", "Resend"],
-    complexityFocus: "Zero-write import dry runs, atomic employee offboarding, and PAT security",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "MongoDB",
+      "Mongoose",
+      "TanStack Query",
+      "TanStack Table",
+      "XLSX",
+      "Resend",
+    ],
+    complexityFocus:
+      "Zero-write import dry runs, atomic employee offboarding, and PAT security",
     summary:
       "Modern full-stack IT Asset Management (ITAM) platform modeled on Snipe-IT operational workflows, engineered on Next.js 16 and MongoDB to eliminate bulk-import and offboarding bottlenecks.",
     problem:
@@ -184,16 +350,56 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "QR code asset tagging, maintenance and EULA acceptance tracking, audit logs, Recharts analytics, and Resend email alerts.",
     ],
     modules: [
-      { path: "app/api/bulk/route.ts", responsibility: "Excel parser with non-mutating dry-run validation pass" },
-      { path: "app/api/auth/*", responsibility: "Custom registration, login, logout, and active session endpoints" },
-      { path: "app/api/account/api-keys/route.ts", responsibility: "SHA-256 Personal Access Token generation and management" },
-      { path: "app/api/core/asset/[id]/audit", responsibility: "Asset lifecycle auditing, assignment, and offboarding transitions" },
+      {
+        path: "app/api/bulk/route.ts",
+        responsibility:
+          "Excel parser with non-mutating dry-run validation pass",
+      },
+      {
+        path: "app/api/auth/*",
+        responsibility:
+          "Custom registration, login, logout, and active session endpoints",
+      },
+      {
+        path: "app/api/account/api-keys/route.ts",
+        responsibility:
+          "SHA-256 Personal Access Token generation and management",
+      },
+      {
+        path: "app/api/core/asset/[id]/audit",
+        responsibility:
+          "Asset lifecycle auditing, assignment, and offboarding transitions",
+      },
     ],
     architectureFlow: [
-      { id: "admin", label: "IT Admin Console", role: "Operator", detail: "Uploads XLSX sheets or triggers offboarding", layer: "person" },
-      { id: "dryrun", label: "Dry-Run Validator", role: "Safety Gate", detail: "Verifies rows without mutating MongoDB", layer: "instrument" },
-      { id: "core", label: "Core ITAM APIs", role: "Business Logic", detail: "Atomic check-in/out, audits, and SHA-256 PATs", layer: "instrument" },
-      { id: "mongo", label: "MongoDB + Resend", role: "Persistence", detail: "Stores asset ledger and dispatches email alerts", layer: "instrument" },
+      {
+        id: "admin",
+        label: "IT Admin Console",
+        role: "Operator",
+        detail: "Uploads XLSX sheets or triggers offboarding",
+        layer: "person",
+      },
+      {
+        id: "dryrun",
+        label: "Dry-Run Validator",
+        role: "Safety Gate",
+        detail: "Verifies rows without mutating MongoDB",
+        layer: "instrument",
+      },
+      {
+        id: "core",
+        label: "Core ITAM APIs",
+        role: "Business Logic",
+        detail: "Atomic check-in/out, audits, and SHA-256 PATs",
+        layer: "instrument",
+      },
+      {
+        id: "mongo",
+        label: "MongoDB + Resend",
+        role: "Persistence",
+        detail: "Stores asset ledger and dispatches email alerts",
+        layer: "instrument",
+      },
     ],
   },
   {
@@ -210,8 +416,18 @@ export const PROJECTS: ProjectCaseStudy[] = [
     screenshotAlt: "Hateable AI app generation workspace",
     year: "2026",
     runtime: "Next.js + E2B + Inngest AgentKit",
-    stack: ["Next.js", "TypeScript", "E2B Code Interpreter", "Inngest AgentKit", "tRPC", "Prisma", "PostgreSQL", "Clerk"],
-    complexityFocus: "Autonomous agent tool-use inside disposable cloud sandboxes",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "E2B Code Interpreter",
+      "Inngest AgentKit",
+      "tRPC",
+      "Prisma",
+      "PostgreSQL",
+      "Clerk",
+    ],
+    complexityFocus:
+      "Autonomous agent tool-use inside disposable cloud sandboxes",
     summary:
       "Full-stack AI application builder pairing Inngest AgentKit orchestration with disposable E2B Code Interpreter sandboxes, interactive file tree inspection, and live project previews.",
     problem:
@@ -225,31 +441,77 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Clerk authentication, rate-limiter-flexible request guards, and Prisma + PostgreSQL persistence.",
     ],
     modules: [
-      { path: "src/app/api/inngest/route.ts", responsibility: "AgentKit execution handler orchestrating E2B sandbox tools" },
-      { path: "src/app/projects/[projectId]/page.tsx", responsibility: "Split project workspace with generated file explorer and preview" },
-      { path: "src/components/file-explorer.tsx", responsibility: "Hierarchical source tree and code inspection pane" },
-      { path: "src/app/api/trpc/[trpc]/route.ts", responsibility: "Type-safe project creation, history, and message queries" },
+      {
+        path: "src/app/api/inngest/route.ts",
+        responsibility:
+          "AgentKit execution handler orchestrating E2B sandbox tools",
+      },
+      {
+        path: "src/app/projects/[projectId]/page.tsx",
+        responsibility:
+          "Split project workspace with generated file explorer and preview",
+      },
+      {
+        path: "src/components/file-explorer.tsx",
+        responsibility: "Hierarchical source tree and code inspection pane",
+      },
+      {
+        path: "src/app/api/trpc/[trpc]/route.ts",
+        responsibility:
+          "Type-safe project creation, history, and message queries",
+      },
     ],
     architectureFlow: [
-      { id: "prompt", label: "Project Prompt", role: "Builder", detail: "Submits app specification in /projects workspace", layer: "person" },
-      { id: "agent", label: "Inngest AgentKit", role: "Agent Loop", detail: "Plans file edits and terminal commands", layer: "instrument" },
-      { id: "e2b", label: "E2B Sandbox", role: "Isolated VM", detail: "Executes generated code safely off host", layer: "instrument" },
-      { id: "tree", label: "Prisma + File Tree", role: "Snapshot", detail: "Persists generated files and live preview URL", layer: "instrument" },
+      {
+        id: "prompt",
+        label: "Project Prompt",
+        role: "Builder",
+        detail: "Submits app specification in /projects workspace",
+        layer: "person",
+      },
+      {
+        id: "agent",
+        label: "Inngest AgentKit",
+        role: "Agent Loop",
+        detail: "Plans file edits and terminal commands",
+        layer: "instrument",
+      },
+      {
+        id: "e2b",
+        label: "E2B Sandbox",
+        role: "Isolated VM",
+        detail: "Executes generated code safely off host",
+        layer: "instrument",
+      },
+      {
+        id: "tree",
+        label: "Prisma + File Tree",
+        role: "Snapshot",
+        detail: "Persists generated files and live preview URL",
+        layer: "instrument",
+      },
     ],
   },
   {
     slug: "kalaconnect",
     rank: 6,
     name: "KalaConnect",
-    tagline: "Android and backend marketplace bridging rural artisans with buyers",
+    tagline:
+      "Android and backend marketplace bridging rural artisans with buyers",
     category: "Mobile & Web",
     tier: "web",
     featured: false,
     repoUrl: "https://github.com/rpxexe/kalaconnect",
     year: "2026",
     runtime: "Java Android + PostgreSQL + Gemini",
-    stack: ["Java (Android)", "REST Backend", "Aiven PostgreSQL", "Google Gemini API"],
-    complexityFocus: "Three-sided SHG, NGO, and buyer workflows with AI cataloging",
+    stack: [
+      "Java (Android)",
+      "REST Backend",
+      "Aiven PostgreSQL",
+      "Google Gemini API",
+    ],
+    complexityFocus:
+      "Three-sided SHG, NGO, and buyer workflows with AI cataloging",
     summary:
       "Digital commerce and cataloging platform connecting rural Self-Help Groups (SHGs) and artisans, NGO administrators, and urban or global buyers.",
     problem:
@@ -262,22 +524,58 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Aiven PostgreSQL database migration setup and authenticated profile publishing.",
     ],
     modules: [
-      { path: "Android Client (Java)", responsibility: "Artisan onboarding, catalog creation, and buyer discovery" },
-      { path: "Backend + PostgreSQL", responsibility: "Product moderation, NGO approvals, and enquiry persistence" },
-      { path: "Gemini Integration", responsibility: "AI-assisted product storytelling and cultural tagging" },
+      {
+        path: "Android Client (Java)",
+        responsibility:
+          "Artisan onboarding, catalog creation, and buyer discovery",
+      },
+      {
+        path: "Backend + PostgreSQL",
+        responsibility:
+          "Product moderation, NGO approvals, and enquiry persistence",
+      },
+      {
+        path: "Gemini Integration",
+        responsibility: "AI-assisted product storytelling and cultural tagging",
+      },
     ],
     architectureFlow: [
-      { id: "artisan", label: "Artisan / SHG", role: "Creator", detail: "Captures handcrafted item via Android app", layer: "person" },
-      { id: "gemini", label: "Gemini Cataloging", role: "AI Assist", detail: "Enriches cultural metadata and listings", layer: "instrument" },
-      { id: "ngo", label: "NGO Review API", role: "Verification", detail: "Authenticates artisan profiles on Aiven PG", layer: "instrument" },
-      { id: "buyer", label: "Marketplace Feed", role: "Discovery", detail: "Delivers verified listings and direct enquiries", layer: "instrument" },
+      {
+        id: "artisan",
+        label: "Artisan / SHG",
+        role: "Creator",
+        detail: "Captures handcrafted item via Android app",
+        layer: "person",
+      },
+      {
+        id: "gemini",
+        label: "Gemini Cataloging",
+        role: "AI Assist",
+        detail: "Enriches cultural metadata and listings",
+        layer: "instrument",
+      },
+      {
+        id: "ngo",
+        label: "NGO Review API",
+        role: "Verification",
+        detail: "Authenticates artisan profiles on Aiven PG",
+        layer: "instrument",
+      },
+      {
+        id: "buyer",
+        label: "Marketplace Feed",
+        role: "Discovery",
+        detail: "Delivers verified listings and direct enquiries",
+        layer: "instrument",
+      },
     ],
   },
   {
     slug: "avodah-group",
     rank: 7,
     name: "Avodah Group",
-    tagline: "Multi-vertical corporate platform with Three.js architectural canvas",
+    tagline:
+      "Multi-vertical corporate platform with Three.js architectural canvas",
     category: "Mobile & Web",
     tier: "web",
     featured: false,
@@ -287,8 +585,17 @@ export const PROJECTS: ProjectCaseStudy[] = [
     screenshotAlt: "Avodah Group web application homepage",
     year: "2026",
     runtime: "Next.js + Three.js + PostgreSQL",
-    stack: ["Next.js", "React", "TypeScript", "Three.js", "Framer Motion", "Prisma", "PostgreSQL"],
-    complexityFocus: "Custom WebGL canvas sequencing paired with multi-route lead APIs",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "Framer Motion",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    complexityFocus:
+      "Custom WebGL canvas sequencing paired with multi-route lead APIs",
     summary:
       "Multi-vertical web platform spanning FinTech, PropTech, AI voice, and advisory routes with Three.js architectural canvas sequences and PostgreSQL-backed APIs.",
     problem:
@@ -301,29 +608,68 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "PostgreSQL persistence via Prisma across contact, careers, newsletter, and waitlist endpoints.",
     ],
     modules: [
-      { path: "src/components/ArchitecturalCanvasSequence.tsx", responsibility: "Three.js spatial visual sequence on primary landing" },
-      { path: "src/app/api/*", responsibility: "Contact, careers, waitlist, newsletter, and health routes" },
-      { path: "src/app/{fintech,proptech,ai-voice-bot}", responsibility: "Dedicated vertical showcase pages" },
+      {
+        path: "src/components/ArchitecturalCanvasSequence.tsx",
+        responsibility: "Three.js spatial visual sequence on primary landing",
+      },
+      {
+        path: "src/app/api/*",
+        responsibility:
+          "Contact, careers, waitlist, newsletter, and health routes",
+      },
+      {
+        path: "src/app/{fintech,proptech,ai-voice-bot}",
+        responsibility: "Dedicated vertical showcase pages",
+      },
     ],
     architectureFlow: [
-      { id: "visitor", label: "Vertical Navigation", role: "Visitor", detail: "Explores FinTech, PropTech, and Advisory pages", layer: "person" },
-      { id: "webgl", label: "Three.js Canvas", role: "Rendering", detail: "Runs ArchitecturalCanvasSequence and tilt", layer: "instrument" },
-      { id: "api", label: "Next.js API + Prisma", role: "Persistence", detail: "Stores contact, waitlist, and career entries in PG", layer: "instrument" },
+      {
+        id: "visitor",
+        label: "Vertical Navigation",
+        role: "Visitor",
+        detail: "Explores FinTech, PropTech, and Advisory pages",
+        layer: "person",
+      },
+      {
+        id: "webgl",
+        label: "Three.js Canvas",
+        role: "Rendering",
+        detail: "Runs ArchitecturalCanvasSequence and tilt",
+        layer: "instrument",
+      },
+      {
+        id: "api",
+        label: "Next.js API + Prisma",
+        role: "Persistence",
+        detail: "Stores contact, waitlist, and career entries in PG",
+        layer: "instrument",
+      },
     ],
   },
   {
     slug: "taskpulse",
     rank: 8,
     name: "TaskPulse",
-    tagline: "Type-safe task management platform on Neon Postgres and Better Auth",
+    tagline:
+      "Type-safe task management platform on Neon Postgres and Better Auth",
     category: "Full-Stack SaaS",
     tier: "fullstack",
     featured: false,
     repoUrl: "https://github.com/rpxexe/Task-Management-Tool",
     year: "2026",
     runtime: "Next.js 16 + Neon Postgres + Prisma 7",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Neon PostgreSQL", "Prisma 7", "Better Auth", "Zod", "Tailwind v4"],
-    complexityFocus: "Prisma 7 serverless adapter pooling and schema-validated CRUD",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Neon PostgreSQL",
+      "Prisma 7",
+      "Better Auth",
+      "Zod",
+      "Tailwind v4",
+    ],
+    complexityFocus:
+      "Prisma 7 serverless adapter pooling and schema-validated CRUD",
     summary:
       "Full-stack task workspace engineered with Next.js 16, React 19, Prisma ORM 7 on serverless Neon PostgreSQL, and salted session auth via Better Auth.",
     problem:
@@ -336,14 +682,41 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Session-based authentication with Better Auth and Zod schema validation.",
     ],
     modules: [
-      { path: "Prisma 7 + Neon Adapter", responsibility: "Serverless PostgreSQL modeling and pooled queries" },
-      { path: "Better Auth Layer", responsibility: "Salted password hashing and protected session routes" },
-      { path: "Zod + React Hook Form", responsibility: "Shared client/server payload validation" },
+      {
+        path: "Prisma 7 + Neon Adapter",
+        responsibility: "Serverless PostgreSQL modeling and pooled queries",
+      },
+      {
+        path: "Better Auth Layer",
+        responsibility: "Salted password hashing and protected session routes",
+      },
+      {
+        path: "Zod + React Hook Form",
+        responsibility: "Shared client/server payload validation",
+      },
     ],
     architectureFlow: [
-      { id: "user", label: "Task Dashboard", role: "User", detail: "Creates, filters, and updates tasks", layer: "person" },
-      { id: "auth", label: "Better Auth + Zod", role: "Validation", detail: "Verifies session and input schemas", layer: "instrument" },
-      { id: "neon", label: "Prisma 7 + Neon PG", role: "Database", detail: "Executes pooled queries on serverless Postgres", layer: "instrument" },
+      {
+        id: "user",
+        label: "Task Dashboard",
+        role: "User",
+        detail: "Creates, filters, and updates tasks",
+        layer: "person",
+      },
+      {
+        id: "auth",
+        label: "Better Auth + Zod",
+        role: "Validation",
+        detail: "Verifies session and input schemas",
+        layer: "instrument",
+      },
+      {
+        id: "neon",
+        label: "Prisma 7 + Neon PG",
+        role: "Database",
+        detail: "Executes pooled queries on serverless Postgres",
+        layer: "instrument",
+      },
     ],
   },
 ];

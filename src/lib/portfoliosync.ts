@@ -122,6 +122,22 @@ const TIER_CATEGORY: Record<ProjectTier, string> = {
   web: "Mobile & Web",
 };
 
+// Screenshots in public/projects for repos that have no curated entry, keyed by slugified name or repo name.
+const SYNCED_SCREENSHOTS: Record<string, string> = {
+  portfoliosync: "/projects/portfoliosync.png",
+  "github-portfolio-sync": "/projects/portfoliosync.png",
+  portfolio: "/projects/Rishabh Vishwakarma_ Full-Stack & Systems Engineer.png",
+  upnotify: "/projects/Upnotify.png",
+  "ai-workforce": "/projects/ai-workforce.png",
+  footnote: "/projects/Footnote-chatbot.png",
+  "footnote-chatbot": "/projects/Footnote-chatbot.png",
+};
+
+function findScreenshot(name: string, repoUrl?: string | null): string | undefined {
+  const repoName = normalizeRepoUrl(repoUrl).split("/").pop() ?? "";
+  return SYNCED_SCREENSHOTS[slugify(name)] ?? (repoName ? SYNCED_SCREENSHOTS[slugify(repoName)] : undefined);
+}
+
 function buildSyncedArchitectureFlow(name: string, stack: string[], liveUrl?: string): ArchitectureNode[] {
   const primaryStack = stack.slice(0, 3).join(" · ") || "TypeScript / GitHub";
   return [
@@ -226,6 +242,7 @@ function mapRemoteToProject(
     featured: typeof remote.featured === "boolean" ? remote.featured : true,
     repoUrl,
     liveUrl,
+    screenshotPath: findScreenshot(name, remote.repoUrl),
     year: parsedYear,
     runtime,
     stack,
